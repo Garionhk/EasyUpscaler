@@ -1,0 +1,14 @@
+{
+  "1": {"class_type": "LoadVideo", "inputs": {"file": "input.mp4"}},
+  "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}},
+  "4": {"class_type": "UNETLoader", "inputs": {"unet_name": "relayvsr_x2_lightx2v_int8_convrot.safetensors", "weight_dtype": "default"}},
+  "7": {"class_type": "VAELoader", "inputs": {"vae_name": "relayvsr_flash_vae_x2_fp32.safetensors"}},
+  "5": {"class_type": "RelayVSRConditioning", "inputs": {"model": ["4", 0], "images": ["2", 0]}},
+  "6": {"class_type": "KSampler", "inputs": {
+    "model": ["4", 0], "positive": ["5", 0], "negative": ["5", 0], "latent_image": ["5", 1],
+    "seed": 42, "steps": 1, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+  "104": {"class_type": "VSRDecode", "inputs": {"vae": ["7", 0], "samples": ["6", 0], "images": ["2", 0], "detail": 1.0}},
+  "105": {"class_type": "CreateVideo", "inputs": {"images": ["104", 0], "fps": ["2", 2], "bit_depth": "auto", "color_space": "sRGB", "chroma_subsampling": "auto", "codec": "none"}},
+  "106": {"class_type": "SaveVideo", "inputs": {"video": ["105", 0], "filename_prefix": "realvsr/chunk",
+    "format": "mkv", "format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 8.0}}
+}

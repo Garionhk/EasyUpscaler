@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Build output (the app is published as a release zip, not in git)
+build/
+dist/
+*.zip
+
+# A local test copy of the built app
+/RealVSR/
+
+# The user's own data, kept next to the program
+settings.json
+queue.json
+*.json.tmp
+work/
+output/
+
+# Partial downloads and temporary files
+*.part
+*.tmp
+*.tmp.*
+
+# Media and models never belong in the repo
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.safetensors
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
