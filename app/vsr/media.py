@@ -1,7 +1,7 @@
-"""Reading video for RealVSR: probing, a constant-frame-rate frame stream,
+"""Reading video for EasyUpscaler: probing, a constant-frame-rate frame stream,
 scene-cut scanning, and the shared encoder helpers.
 
-Everything here is done by RealVSR itself (PyAV), never by ComfyUI.
+Everything here is done by EasyUpscaler itself (PyAV), never by ComfyUI.
 
 Constant frame rate
 -------------------

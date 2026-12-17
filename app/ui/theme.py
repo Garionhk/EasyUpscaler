@@ -443,10 +443,10 @@ def app_icon():
     from PySide6.QtGui import QIcon
 
     icon = QIcon()
-    ico = ICON_DIR / "RealVSR.ico"
+    ico = ICON_DIR / "EasyUpscaler.ico"
     if ico.is_file():
         icon.addFile(str(ico))
-    for png in sorted(ICON_DIR.glob("RealVSR-*.png")):
+    for png in sorted(ICON_DIR.glob("EasyUpscaler-*.png")):
         icon.addFile(str(png))
     return icon
 

@@ -1,4 +1,4 @@
-"""Reusable widgets, taken from EasyAI so RealVSR looks and behaves the same.
+"""Reusable widgets, taken from EasyAI so EasyUpscaler looks and behaves the same.
 
 * :class:`DropZone`      - click-or-drag file input.
 * :class:`PreviewPane`   - live preview during a run, a frame of the result after.

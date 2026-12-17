@@ -478,7 +478,7 @@ class UpscaleTab(QWidget):
         if not src:
             self.size_label.setText("")
             self.estimate.setText("Long videos are cut into chunks, upscaled one by one, then "
-                                  "joined by RealVSR with the original audio put back.")
+                                  "joined by EasyUpscaler with the original audio put back.")
             return
         i = self.infos[src]
         in_w, in_h = media.scaled_size(i.width, i.height, self.size_chips.value() or 0)

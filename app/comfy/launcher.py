@@ -27,15 +27,15 @@ _CREATE_NEW_PROCESS_GROUP = 0x00000200
 
 
 def _kill_on_close_job():
-    """A Windows job object that kills its members when RealVSR goes away.
+    """A Windows job object that kills its members when EasyUpscaler goes away.
 
-    stop() handles an orderly exit, but not RealVSR being killed from Task
+    stop() handles an orderly exit, but not EasyUpscaler being killed from Task
     Manager or falling over. Without this, ComfyUI would be left running with
     the graphics card still fully committed - and a beginner has no idea there
     is a second, invisible program to go and end.
 
-    Putting the engine in a job whose last handle belongs to RealVSR makes the
-    operating system do the cleanup, however RealVSR dies. Returns None on any
+    Putting the engine in a job whose last handle belongs to EasyUpscaler makes the
+    operating system do the cleanup, however EasyUpscaler dies. Returns None on any
     failure, in which case stop() remains the only route and nothing is worse
     than it was.
     """
@@ -102,7 +102,7 @@ class ComfyLauncher:
 
     #: One job for the whole application, not one per launcher: Settings
     #: builds a replacement launcher, and the engine must stay in the same job
-    #: across that. Held open for as long as RealVSR runs, which is the point.
+    #: across that. Held open for as long as EasyUpscaler runs, which is the point.
     _job = None
 
     def __init__(self, comfyui_dir: str | Path, launcher_name: str,
@@ -204,7 +204,7 @@ class ComfyLauncher:
         self._put_in_job(self.process)
 
     def _put_in_job(self, process) -> bool:
-        """Tie the engine's lifetime to RealVSR's, so a crash cannot orphan it.
+        """Tie the engine's lifetime to EasyUpscaler's, so a crash cannot orphan it.
 
         Returns whether it worked, because a silent failure here is invisible
         until the day someone finds ComfyUI still holding their graphics card.
@@ -272,7 +272,7 @@ class ComfyLauncher:
         Changing anything in Settings builds a fresh launcher for the new
         folder or address. Without this, that new object has no handle on the
         running ComfyUI, so it quietly stops being able to close it - and the
-        engine outlives RealVSR, holding the graphics memory, for no reason the
+        engine outlives EasyUpscaler, holding the graphics memory, for no reason the
         user could ever guess at.
         """
         if other is self or not other.started_by_us:

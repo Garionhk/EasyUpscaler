@@ -312,7 +312,7 @@ class Runner:
         self.h.progress(0.0, "Reading the video…")
         j.info = media.probe(j.source)
         if j.info.high_bit_depth:
-            self.h.log("This video is 10-bit or HDR. RealVSR v1 writes 8-bit SDR output.")
+            self.h.log("This video is 10-bit or HDR. EasyUpscaler v1 writes 8-bit SDR output.")
         j.in_w, j.in_h = media.scaled_size(j.info.width, j.info.height, s.input_long_side)
         fps = j.info.fps
 
@@ -416,7 +416,7 @@ class Runner:
         name = self._put_input(in_p)
         # Unique per attempt: an identical prompt would be answered from ComfyUI's
         # cache with a file we may already have cleaned up.
-        prefix = f"realvsr/{j.id}/{j.chunk_name(ch)}_{int(time.time())}"
+        prefix = f"easyupscaler/{j.id}/{j.chunk_name(ch)}_{int(time.time())}"
         g = graph.build(name, self.ctx.pair, prefix, seed=j.settings.seed,
                         steps=j.settings.steps, detail=j.settings.detail,
                         intermediate=j.settings.intermediate, crf=j.settings.intermediate_crf)
@@ -452,7 +452,7 @@ class Runner:
                                  "ComfyUI finished without producing a video.")
             # History also lists LoadVideo's preview of the *input* (type "input"):
             # only our SaveVideo output, recognised by its sub-folder, counts.
-            want_sub = f"realvsr/{j.id}"
+            want_sub = f"easyupscaler/{j.id}"
             vids = [r for r in results if r.type == "output"
                     and r.subfolder.replace("\\", "/").startswith(want_sub)
                     and r.suffix in ("mkv", "mp4", "mov", "webm")]
@@ -636,7 +636,7 @@ class Runner:
         out_dir = Path(self.ctx.output_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = Path(j.source).stem
-        base = out_dir / f"{stem}_RealVSR_x{j.settings.scale}.mp4"
+        base = out_dir / f"{stem}_EasyUpscaler_x{j.settings.scale}.mp4"
         if j.final and Path(j.final).parent == out_dir:
             return Path(j.final)            # re-join replaces our own previous result
         p, n = base, 1
@@ -647,7 +647,7 @@ class Runner:
 
     def _write_seams(self, final: Path) -> None:
         j = self.job
-        lines = [f"RealVSR seams for {Path(j.source).name} -> {final.name}",
+        lines = [f"EasyUpscaler seams for {Path(j.source).name} -> {final.name}",
                  f"{j.total} frames at {float(j.fps):.3f} fps, {len(j.chunks)} chunk(s)", ""]
         for t, kind in j.seams():
             lines.append(f"{_fmt_ts(t)}  {'scene cut' if kind == 'cut' else 'cross-fade'}")

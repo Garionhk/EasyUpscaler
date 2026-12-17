@@ -1,6 +1,6 @@
 """Find an EasyAI install and borrow its ComfyUI settings.
 
-RealVSR does not keep its own ComfyUI. It reads EasyAI's settings.json and uses
+EasyUpscaler does not keep its own ComfyUI. It reads EasyAI's settings.json and uses
 the same engine folder, launcher and address, so both apps share one ComfyUI.
 """
 from __future__ import annotations
@@ -11,11 +11,11 @@ from pathlib import Path
 
 def candidates() -> list[Path]:
     """Where EasyAI usually is, checked in order when no folder is chosen yet:
-    beside RealVSR's own folder, then a few common places on every drive."""
+    the folder EasyUpscaler is in, beside it, then a few common places on every drive."""
     from app.paths import install_dir
 
     here = install_dir()
-    found = [here.parent / "EasyAI", here.parent.parent / "EasyAI"]
+    found = [here, here.parent / "EasyAI", here.parent.parent / "EasyAI"]
     import string
     for letter in string.ascii_uppercase[2:]:          # C: onwards
         root = Path(f"{letter}:\\")

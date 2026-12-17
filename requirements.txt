@@ -4,4 +4,5 @@ websocket-client>=1.7
 av>=13.0
 numpy>=1.26
 imageio-ffmpeg>=0.5
+PyYAML>=6.0
 pytest>=8.0

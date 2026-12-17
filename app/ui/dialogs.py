@@ -52,7 +52,7 @@ class FirstRunDialog(QDialog):
     def __init__(self, cfg: Config, parent=None):
         super().__init__(parent)
         self.cfg = cfg
-        self.setWindowTitle("Welcome to RealVSR")
+        self.setWindowTitle("Welcome to EasyUpscaler")
         self.setMinimumWidth(620)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(24, 20, 24, 20)
@@ -60,7 +60,7 @@ class FirstRunDialog(QDialog):
         title = QLabel("Where is EasyAI?")
         title.setObjectName("Big")
         lay.addWidget(title)
-        msg = QLabel("RealVSR uses the same ComfyUI as EasyAI, so you only need one copy of "
+        msg = QLabel("EasyUpscaler uses the same ComfyUI as EasyAI, so you only need one copy of "
                      "the AI engine. Point to your EasyAI folder and its engine settings will "
                      "be used here.")
         msg.setWordWrap(True)
@@ -138,7 +138,7 @@ class SettingsDialog(QDialog):
         self.auto = QCheckBox("Start ComfyUI automatically")
         self.auto.setChecked(bool(cfg.get("auto_launch")))
         f2.addRow("", self.auto)
-        self.stop_exit = QCheckBox("Stop ComfyUI when RealVSR closes (if RealVSR started it)")
+        self.stop_exit = QCheckBox("Stop ComfyUI when EasyUpscaler closes (if EasyUpscaler started it)")
         self.stop_exit.setChecked(bool(cfg.get("stop_engine_on_exit")))
         f2.addRow("", self.stop_exit)
         test_row = QHBoxLayout()

@@ -99,7 +99,7 @@ def test_model_pairs_never_mix():
 
 def test_build_graph():
     pair = graph.ModelPair(4, "a_x4.safetensors", "vae_x4.safetensors")
-    g = graph.build("chunk.mp4", pair, "realvsr/j/c", seed=7, detail=0.5)
+    g = graph.build("chunk.mp4", pair, "easyupscaler/j/c", seed=7, detail=0.5)
     assert g["1"]["inputs"]["file"] == "chunk.mp4"
     assert g["4"]["inputs"]["unet_name"] == "a_x4.safetensors"
     assert g["7"]["inputs"]["vae_name"] == "vae_x4.safetensors"

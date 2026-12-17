@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""RealVSR - built by "Build EXE.bat".
+"""EasyUpscaler - built by "Build EXE.bat".
 
-A one-folder build (dist\\RealVSR\\RealVSR.exe + _internal\\) rather than
+A one-folder build (dist\\EasyUpscaler\\EasyUpscaler.exe + EasyUpscaler_internal\\) rather than
 EasyAI's one-file: PyAV, numpy, Qt and the ffmpeg binary are ~250 MB, and a
 one-file exe would unpack all of that to a temp folder on every start.
 """
@@ -20,7 +20,7 @@ datas += collect_data_files('imageio_ffmpeg', includes=['binaries/*'])
 binaries = collect_dynamic_libs('av')
 
 a = Analysis(
-    ['RealVSR.py'],
+    ['EasyUpscaler.py'],
     pathex=[],
     binaries=binaries,
     datas=datas,
@@ -41,7 +41,9 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='RealVSR',
+    name='EasyUpscaler',
+    # Not _internal: in the EasyAI folder it has to say whose it is.
+    contents_directory='EasyUpscaler_internal',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -52,8 +54,8 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['assets/icons/RealVSR.ico'],
-    version=version_info('RealVSR', 'RealVSR - video upscaling of any length', 'RealVSR.exe'),
+    icon=['assets/icons/EasyUpscaler.ico'],
+    version=version_info('EasyUpscaler', 'EasyUpscaler - video upscaling of any length', 'EasyUpscaler.exe'),
 )
 
 coll = COLLECT(
@@ -63,5 +65,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name='RealVSR',
+    name='EasyUpscaler',
 )

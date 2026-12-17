@@ -1,13 +1,13 @@
 @echo off
 REM ===================================================================
-REM  RealVSR launcher
-REM  Double-click this file to start RealVSR.
+REM  EasyUpscaler launcher
+REM  Double-click this file to start EasyUpscaler.
 REM  It finds Python, installs anything missing the first time, then
 REM  opens the app without leaving a black console window behind.
 REM ===================================================================
 setlocal EnableExtensions
 cd /d "%~dp0"
-title RealVSR
+title EasyUpscaler
 
 REM --- find a Python we can use --------------------------------------
 REM "py" is the launcher that ships with python.org installs; "python"
@@ -27,16 +27,16 @@ REM --- check the version ---------------------------------------------
 %PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
 if errorlevel 1 goto :old_python
 
-REM --- check the libraries RealVSR needs -------------------------------
+REM --- check the libraries EasyUpscaler needs -------------------------------
 %PY% -c "import PySide6, requests, websocket, av, numpy, imageio_ffmpeg" >nul 2>nul
 if errorlevel 1 goto :install
 
 :run
-echo Starting RealVSR...
+echo Starting EasyUpscaler...
 REM Launched with the windowless Python so no black box is left behind.
-REM If startup fails, RealVSR.py puts the error in a message box, because
+REM If startup fails, EasyUpscaler.py puts the error in a message box, because
 REM nothing printed here would ever be seen.
-start "RealVSR" %PYW% "%~dp0RealVSR.py"
+start "EasyUpscaler" %PYW% "%~dp0EasyUpscaler.py"
 exit /b 0
 
 REM -------------------------------------------------------------------
@@ -46,7 +46,7 @@ echo ===================================================================
 echo   First time setup
 echo ===================================================================
 echo.
-echo RealVSR needs a few Python libraries. This happens once and takes
+echo EasyUpscaler needs a few Python libraries. This happens once and takes
 echo a couple of minutes. Leave this window open.
 echo.
 pause
@@ -61,7 +61,7 @@ goto :run
 REM -------------------------------------------------------------------
 :install_failed
 echo.
-echo Could not install the libraries RealVSR needs.
+echo Could not install the libraries EasyUpscaler needs.
 echo.
 echo Try opening a Command Prompt in this folder and running:
 echo     %PY% -m pip install -r requirements.txt
@@ -78,12 +78,12 @@ echo ===================================================================
 echo   Python is not installed
 echo ===================================================================
 echo.
-echo RealVSR needs Python 3.10 or newer.
+echo EasyUpscaler needs Python 3.10 or newer.
 echo.
 echo 1. Go to  https://www.python.org/downloads/
 echo 2. Download and run the installer.
 echo 3. IMPORTANT: tick "Add python.exe to PATH" on the first screen.
-echo 4. When it finishes, double-click RealVSR.bat again.
+echo 4. When it finishes, double-click EasyUpscaler.bat again.
 echo.
 pause
 exit /b 1
@@ -95,7 +95,7 @@ echo ===================================================================
 echo   Python is too old
 echo ===================================================================
 echo.
-for /f "delims=" %%V in ('%PY% -c "import sys;print(sys.version.split()[0])"') do echo You have Python %%V, but RealVSR needs 3.10 or newer.
+for /f "delims=" %%V in ('%PY% -c "import sys;print(sys.version.split()[0])"') do echo You have Python %%V, but EasyUpscaler needs 3.10 or newer.
 echo.
 echo Install a newer version from  https://www.python.org/downloads/
 echo and remember to tick "Add python.exe to PATH".

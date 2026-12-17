@@ -1,4 +1,4 @@
-# RealVSR
+# EasyUpscaler
 
 **Upscale videos of any length with RelayVSR (×2 or ×4), using the ComfyUI you already have for EasyAI.**
 
@@ -7,13 +7,37 @@ draws detailed keyframes and a small "flash" network carries that detail to ever
 natively in ComfyUI, but one ComfyUI run can only hold a few seconds to a minute of video in
 memory, and the public demo stops at 65 frames.
 
-RealVSR removes that limit. It cuts the video into chunks, upscales them one by one in ComfyUI,
+EasyUpscaler removes that limit. It cuts the video into chunks, upscales them one by one in ComfyUI,
 checks each result, and joins them back together with the original sound. A 20-minute video is
 just a longer queue.
 
 ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-blue)
-![ComfyUI](https://img.shields.io/badge/ComfyUI-0.45.0%2B-orange)
+![ComfyUI](https://img.shields.io/badge/ComfyUI-0.45.0%2B%20(tested%200.48.2)-orange)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
+
+## What's new in v1.2.0
+
+- **EasyUpscaler Setup.** One file installs everything: it finds your EasyAI folder, puts
+  `EasyUpscaler.exe` beside `EasyAI.exe`, connects it to EasyAI's ComfyUI, and downloads the
+  RelayVSR models (×2, ×4 or both). Models you already have are not downloaded again, a stopped
+  download carries on, and every file is checked before use.
+- **At home in the EasyAI folder.** Installed there, EasyUpscaler keeps its settings, queue and
+  videos in an `EasyUpscaler` folder of its own, away from EasyAI's. The portable zip works as
+  before, with everything beside the exe.
+- The library folder is now called `EasyUpscaler_internal` (it was `_internal`).
+
+## What's new in v1.1.0
+
+- **RealVSR is now EasyUpscaler**, to sit with the rest of the EasyAI family. The
+  program, the exe and this repository are renamed (the old
+  `github.com/Garionhk/RealVSR` address redirects here). To keep your settings and any
+  unfinished jobs, unzip EasyUpscaler into your old RealVSR folder (they live beside the
+  exe), then delete RealVSR.exe; a language chosen in RealVSR is carried over either way. Finished
+  videos are now named `…_EasyUpscaler_x2.mp4`. The model is still **RelayVSR**.
+- **Tested on ComfyUI 0.48.2**, the version EasyAI 1.3.0 installs and every Easy*
+  program now shares. The RelayVSR workflow was checked against it node for node and
+  needed no change. The minimum stays **0.45.0**, the first ComfyUI with the RelayVSR
+  nodes built in.
 
 ## Features
 
@@ -44,12 +68,14 @@ just a longer queue.
 
 See **[INSTALL.md](INSTALL.md)** for the full guide. In short:
 
-1. Have **EasyAI** (or any ComfyUI) with **ComfyUI 0.45.0 or newer** and an NVIDIA GPU.
-2. Download `RealVSR-v1.0.0-win64.zip` from
-   [Releases](https://github.com/Garionhk/RealVSR/releases), unzip it to a folder you can write
-   to, and run `RealVSR.exe`.
-3. On first start, point it at your EasyAI folder. If the RelayVSR models are missing, press
-   **Download models…** (about 5.3 GB per scale).
+1. Have **EasyAI** with **ComfyUI 0.45.0 or newer** and an NVIDIA GPU. EasyUpscaler is tested on
+   **0.48.2**, the version EasyAI 1.3.0 and later install.
+2. Download **`EasyUpscaler Setup.exe`** from
+   [Releases](https://github.com/Garionhk/EasyUpscaler/releases) and run it.
+3. Check the EasyAI folder it found, tick ×2 and/or ×4 (about 4.9 GB each), and press **Install**.
+4. Start `EasyUpscaler.exe`, which is now beside `EasyAI.exe`.
+
+Without EasyAI, use the portable `EasyUpscaler-v1.2.0-win64.zip` with any ComfyUI.
 
 ## How to use
 
@@ -59,7 +85,7 @@ See **[INSTALL.md](INSTALL.md)** for the full guide. In short:
 3. Optional: **Test preview** a few seconds and press **Compare before / after**.
 4. Press **Add to queue & start**. Progress, the chunk count and the time left are shown in the
    **Queue** tab.
-5. The finished file is saved as `<name>_RealVSR_x2.mp4` in the `output` folder, with a
+5. The finished file is saved as `<name>_EasyUpscaler_x2.mp4` in the `output` folder, with a
    `.seams.txt` beside it listing every join.
 
 ## How long does it take?
@@ -80,35 +106,36 @@ chunk.
 
 ```
 source video
-  │  read once: constant frame rate, rotation, scene-cut scan          (RealVSR)
+  │  read once: constant frame rate, rotation, scene-cut scan          (EasyUpscaler)
   ▼
-chunk plan ── joins moved onto scene cuts; others get 16-frame overlap   (RealVSR)
+chunk plan ── joins moved onto scene cuts; others get 16-frame overlap   (EasyUpscaler)
   ▼
 for each chunk:  lossless chunk file → ComfyUI RelayVSR → check size / fps / frames
   ▼
-join: straight cut at scene cuts, cross-fade at overlaps → one video   (RealVSR)
+join: straight cut at scene cuts, cross-fade at overlaps → one video   (EasyUpscaler)
   ▼
-original full audio track muxed back on → finished file + seams.txt    (RealVSR)
+original full audio track muxed back on → finished file + seams.txt    (EasyUpscaler)
 ```
 
-ComfyUI only does the upscaling. Splitting, checking, joining and audio are done by RealVSR
+ComfyUI only does the upscaling. Splitting, checking, joining and audio are done by EasyUpscaler
 itself with PyAV and ffmpeg.
 
 ## Running from source
 
 ```powershell
-git clone https://github.com/Garionhk/RealVSR.git
-cd RealVSR
+git clone https://github.com/Garionhk/EasyUpscaler.git
+cd EasyUpscaler
 python -m pip install -r requirements.txt
-python RealVSR.py
+python EasyUpscaler.py
 ```
 
-Or double-click `RealVSR.bat`, which installs the libraries the first time. Python 3.10 or newer
+Or double-click `EasyUpscaler.bat`, which installs the libraries the first time. Python 3.10 or newer
 is needed.
 
 Tests (no ComfyUI needed): `python -m pytest`
 
-Build the Windows app: double-click `Build EXE.bat`. The result is `dist\RealVSR\`.
+Build the Windows app: double-click `Build EXE.bat`. The results are `dist\EasyUpscaler\` and
+`dist\EasyUpscaler Setup.exe`, which has the program inside it.
 
 ## Project layout
 
@@ -117,6 +144,7 @@ Build the Windows app: double-click `Build EXE.bat`. The result is `dist\RealVSR
 | `app/vsr/` | The pipeline, free of Qt: `media` (reading, constant frame rate, scene cuts, encoding), `planner`, `graph`, `job` (runner and resume), `join` (join and audio), `models`, `readiness` |
 | `app/comfy/` | ComfyUI client and launcher (shared with EasyAI) |
 | `app/ui/` | Main window, Upscale and Queue tabs, compare view, dialogs |
+| `setup/` | EasyUpscaler Setup: the steps, its window, and the resuming downloader |
 | `workflows/relayvsr_api.json` | The official RelayVSR ComfyUI template, flattened to API format |
 | `tests/` | Unit tests |
 

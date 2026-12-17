@@ -19,7 +19,8 @@ class ModelFile:
     scale: int
     folder: str          # ComfyUI models sub-folder
     name: str
-    size: int            # bytes, approximate (for the dialog)
+    size: int            # bytes, exact
+    sha256: str = ""
 
     @property
     def url(self) -> str:
@@ -27,10 +28,14 @@ class ModelFile:
 
 
 FILES = (
-    ModelFile(2, "diffusion_models", "relayvsr_x2_lightx2v_int8_convrot.safetensors", 5_160_000_000),
-    ModelFile(2, "vae", "relayvsr_flash_vae_x2_fp32.safetensors", 128_000_000),
-    ModelFile(4, "diffusion_models", "relayvsr_x4_int8_convrot.safetensors", 5_160_000_000),
-    ModelFile(4, "vae", "relayvsr_flash_vae_x4_fp32.safetensors", 128_000_000),
+    ModelFile(2, "diffusion_models", "relayvsr_x2_lightx2v_int8_convrot.safetensors", 5_163_295_248,
+              "240e75e0c17cf2845d559b25254a230ff7458f81449d7a8c5e7e3fb8275c7b3c"),
+    ModelFile(2, "vae", "relayvsr_flash_vae_x2_fp32.safetensors", 127_759_464,
+              "b5bb0339acb5b52545911ea29a51b4c5b805776a779222b5a14591571f42e21c"),
+    ModelFile(4, "diffusion_models", "relayvsr_x4_int8_convrot.safetensors", 5_164_179_952,
+              "21303b3c5f9ab4e1fd3fe00df5dd2e0b343f0cf2e3d269e03a9872000a313a2e"),
+    ModelFile(4, "vae", "relayvsr_flash_vae_x4_fp32.safetensors", 127_759_784,
+              "7b8b8c99275fd5c4501b0589cc7b4c4506456a5df83160ef4e207e147b30f714"),
 )
 
 

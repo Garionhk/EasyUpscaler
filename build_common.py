@@ -1,11 +1,11 @@
-"""What the RealVSR build leaves out, and the .exe version details.
+"""What the EasyUpscaler build leaves out, and the .exe version details.
 
-Same approach as EasyAI's build_common.py. Differences: RealVSR really does use
+Same approach as EasyAI's build_common.py. Differences: EasyUpscaler really does use
 numpy (frame blending, scene cuts), PyAV (reading and writing video) and the
 ffmpeg binary from imageio-ffmpeg (putting the audio back), so those stay in.
 
 This machine's Python also carries torch, opencv, scipy and friends. None of
-them is imported by RealVSR, but a stray optional import could drag gigabytes
+them is imported by EasyUpscaler, but a stray optional import could drag gigabytes
 into the build, so they are excluded explicitly.
 """
 from __future__ import annotations
@@ -25,6 +25,11 @@ UNUSED_QT = [
 
 EXCLUDES = UNUSED_PACKAGES + UNUSED_QT
 
+#: The installer shows a log and a progress bar: no video, no frames, no sound.
+SETUP_ONLY_EXCLUDES = [
+    "numpy", "av", "imageio_ffmpeg", "PySide6.QtMultimedia", "PySide6.QtMultimediaWidgets",
+]
+
 UNUSED_QT_LIBRARIES = ("qt6quick", "qt6qml", "qt6pdf", "qt6webengine")
 
 
@@ -37,6 +42,17 @@ def strip_unused(binaries):
         kept.append(entry)
     print(f"[build_common] left out {len(binaries) - len(kept)} unused Qt libraries")
     return kept
+
+
+def newest_source_time(project_dir) -> float:
+    """When the program's source last changed, so Setup never packs an old build."""
+    from pathlib import Path
+    root = Path(project_dir)
+    files = [root / "EasyUpscaler.py", root / "EasyUpscaler.spec"]
+    for folder in ("app", "workflows", "assets"):
+        files += [p for p in (root / folder).rglob("*")
+                  if p.is_file() and "__pycache__" not in p.parts]
+    return max(p.stat().st_mtime for p in files)
 
 
 def version_info(product: str, description: str, filename: str):

@@ -135,7 +135,17 @@ def _preference_file() -> Path:
     """
     base = os.environ.get("APPDATA") or os.environ.get("XDG_CONFIG_HOME") \
         or str(Path.home())
-    return Path(base) / "RealVSR" / "language.json"
+    new = Path(base) / "EasyUpscaler" / "language.json"
+    # Called RealVSR before 1.1.0: carry a language chosen then across once,
+    # so the rename does not quietly put the window back into English.
+    old = Path(base) / "RealVSR" / "language.json"
+    if not new.is_file() and old.is_file():
+        try:
+            new.parent.mkdir(parents=True, exist_ok=True)
+            new.write_bytes(old.read_bytes())
+        except OSError:
+            return old
+    return new
 
 
 def remember(code: str) -> None:

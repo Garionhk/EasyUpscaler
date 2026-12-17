@@ -1,4 +1,4 @@
-"""Joining upscaled chunks and putting the original sound back - all in RealVSR.
+"""Joining upscaled chunks and putting the original sound back - all in EasyUpscaler.
 
 Join rule at an overlap seam (shared frames S[0..pre-1], cross-fade C):
 the previous chunk supplies S[0..pre-C-1] (it has full context there), then

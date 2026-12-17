@@ -1,18 +1,18 @@
-"""Build the RealVSR icon pack.
+"""Build the EasyUpscaler icon pack.
 
     python tools/make_icons.py [path/to/EasyAI-1024.png]
 
 The EasyAI family look: the orange tile with the cream star mascot, and the
 app name in white at the bottom (like EasyMUseV and EasyMiniDirector). For
-RealVSR the star itself shows the idea: its left half is blocky low-resolution
+EasyUpscaler the star itself shows the idea: its left half is blocky low-resolution
 pixels, the right half is smooth, split by a divider like the app's
 before/after compare view.
 
-Large sizes carry the "RealVSR" label; the taskbar sizes (32 px and below)
+Large sizes carry the "EasyUpscaler" label; the taskbar sizes (32 px and below)
 leave it out, because text that small is only a smudge.
 
-Writes assets/icons/RealVSR.ico (all Windows sizes), RealVSR-{16,32,48,256,1024}.png
-and RealVSR-Icon.png (the 1024 master).
+Writes assets/icons/EasyUpscaler.ico (all Windows sizes), EasyUpscaler-{16,32,48,256,1024}.png
+and EasyUpscaler-Icon.png (the 1024 master).
 """
 from __future__ import annotations
 
@@ -142,8 +142,14 @@ def build(src: Image.Image, with_text: bool) -> Image.Image:
     d.polygon([(lx + a * 0.25, cy - a), (lx + a * 0.25, cy + a), (lx + a * 1.25, cy)], fill=orange)
 
     if with_text:
-        font = _font(int(S * 0.165))
-        text = "RealVSR"
+        text = "EasyUpscaler"
+        # Shrink until the name fits inside the tile with a margin: twelve
+        # letters do not fit at the size the old seven-letter name used.
+        px = int(S * 0.165)
+        font = _font(px)
+        while d.textlength(text, font=font) > S * 0.84 and px > 20:
+            px -= 4
+            font = _font(px)
         tb = d.textbbox((0, 0), text, font=font)
         tw, th = tb[2] - tb[0], tb[3] - tb[1]
         tx = (S - tw) // 2 - tb[0]
@@ -171,15 +177,15 @@ def main() -> int:
     big = build(src, with_text=True)
     small = build(src, with_text=False)
     OUT.mkdir(parents=True, exist_ok=True)
-    big.save(OUT / "RealVSR-1024.png")
-    big.save(ROOT / "RealVSR-Icon.png")
+    big.save(OUT / "EasyUpscaler-1024.png")
+    big.save(ROOT / "EasyUpscaler-Icon.png")
     frames = [resized(big if s >= TEXT_FROM else small, s) for s in ICO_SIZES]
-    ico = OUT / "RealVSR.ico"
+    ico = OUT / "EasyUpscaler.ico"
     frames[-1].save(ico, format="ICO", sizes=[(s, s) for s in ICO_SIZES],
                     append_images=frames[:-1])
     for s, f in zip(ICO_SIZES, frames):
         if s in (16, 32, 48, 256):
-            f.save(OUT / f"RealVSR-{s}.png")
+            f.save(OUT / f"EasyUpscaler-{s}.png")
     print(f"wrote {ico} ({ico.stat().st_size // 1024} KB) and PNGs")
     return 0
 

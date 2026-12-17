@@ -12,6 +12,7 @@ dist/
 *.zip
 
 # A local test copy of the built app
+/EasyUpscaler/
 /RealVSR/
 
 # The user's own data, kept next to the program
@@ -40,3 +41,7 @@ output/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Versioned release folders made from dist/ (their zips are ignored above)
+EasyUpscaler-v*-win64/
+EasyUpscaler V*/

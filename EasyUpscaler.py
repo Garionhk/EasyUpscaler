@@ -1,6 +1,6 @@
-"""RealVSR - upscale videos of any length with RelayVSR through EasyAI's ComfyUI.
+"""EasyUpscaler - upscale videos of any length with RelayVSR through EasyAI's ComfyUI.
 
-Start it with:   python RealVSR.py   (or RealVSR.bat)
+Start it with:   python EasyUpscaler.py   (or EasyUpscaler.bat)
 """
 from __future__ import annotations
 
@@ -19,30 +19,30 @@ def _make_console_utf8_safe() -> None:
 
 
 def _report_fatal(error: BaseException) -> None:
-    """Show a startup failure: RealVSR.bat uses pythonw, which has no console."""
+    """Show a startup failure: EasyUpscaler.bat uses pythonw, which has no console."""
     import traceback
 
     details = "".join(traceback.format_exception(error))
     print(details, file=sys.stderr)
-    message = (f"RealVSR could not start.\n\n{type(error).__name__}: {error}\n\n"
-               "Run RealVSR.bat from a Command Prompt to see the full message.")
+    message = (f"EasyUpscaler could not start.\n\n{type(error).__name__}: {error}\n\n"
+               "Run EasyUpscaler.bat from a Command Prompt to see the full message.")
     try:
         from PySide6.QtWidgets import QApplication, QMessageBox
 
         app = QApplication.instance() or QApplication([])
-        box = QMessageBox(QMessageBox.Critical, "RealVSR", message)
+        box = QMessageBox(QMessageBox.Critical, "EasyUpscaler", message)
         box.setDetailedText(details)
         box.exec()
     except Exception:
         try:
             import ctypes
-            ctypes.windll.user32.MessageBoxW(0, message, "RealVSR", 0x10)
+            ctypes.windll.user32.MessageBoxW(0, message, "EasyUpscaler", 0x10)
         except Exception:
             pass
 
 
 def _selftest(report: str) -> int:
-    """``RealVSR.exe --selftest out.txt``: prove the packaged video stack works.
+    """``EasyUpscaler.exe --selftest out.txt``: prove the packaged video stack works.
 
     Writes a short clip, reads it back, joins it and adds audio with the bundled
     ffmpeg - everything a job does except ComfyUI. Used after a build.
@@ -105,8 +105,8 @@ def main() -> int:
     from app.ui.main_window import MainWindow
 
     app = QApplication(sys.argv)
-    app.setApplicationName("RealVSR")
-    app.setOrganizationName("RealVSR")
+    app.setApplicationName("EasyUpscaler")
+    app.setOrganizationName("EasyUpscaler")
     i18n.start()
     theme.apply(app)
 

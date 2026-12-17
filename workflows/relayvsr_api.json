@@ -9,6 +9,6 @@
     "seed": 42, "steps": 1, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
   "104": {"class_type": "VSRDecode", "inputs": {"vae": ["7", 0], "samples": ["6", 0], "images": ["2", 0], "detail": 1.0}},
   "105": {"class_type": "CreateVideo", "inputs": {"images": ["104", 0], "fps": ["2", 2], "bit_depth": "auto", "color_space": "sRGB", "chroma_subsampling": "auto", "codec": "none"}},
-  "106": {"class_type": "SaveVideo", "inputs": {"video": ["105", 0], "filename_prefix": "realvsr/chunk",
+  "106": {"class_type": "SaveVideo", "inputs": {"video": ["105", 0], "filename_prefix": "easyupscaler/chunk",
     "format": "mkv", "format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 8.0}}
 }

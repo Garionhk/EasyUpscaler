@@ -27,7 +27,7 @@ DEFAULTS = {
     #: Delete ComfyUI's own copy of each chunk once we have downloaded it.
     "clean_comfy_output": True,
 
-    # --- Folders (relative = beside RealVSR) ---
+    # --- Folders (relative = beside EasyUpscaler) ---
     "output_dir": "output",
     "work_dir": "work",
     "delete_work_after_success": True,

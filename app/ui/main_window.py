@@ -29,14 +29,14 @@ class StartupSplash(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("RealVSR")
+        self.setWindowTitle("EasyUpscaler")
         self.setModal(True)
         self.setFixedSize(440, 190)
         self.setWindowFlag(Qt.WindowCloseButtonHint, False)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(28, 24, 28, 24)
         lay.setSpacing(14)
-        t = QLabel("RealVSR")
+        t = QLabel("EasyUpscaler")
         t.setObjectName("Big")
         lay.addWidget(t)
         self.message = QLabel("Starting up…")
@@ -60,7 +60,7 @@ class MainWindow(QMainWindow):
     def __init__(self, cfg: Config):
         super().__init__()
         self.cfg = cfg
-        self.setWindowTitle(f"RealVSR — video upscaling of any length  ·  {VERSION_LABEL}")
+        self.setWindowTitle(f"EasyUpscaler — video upscaling of any length  ·  {VERSION_LABEL}")
         self.resize(1360, 880)
         self.setMinimumSize(1040, 700)
         if cfg.get("window_geometry"):
@@ -435,20 +435,20 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------------ help
     def _help(self) -> None:
-        QMessageBox.information(self, "How RealVSR works", (
-            "1. RealVSR reads your video and finds scene cuts.\n"
+        QMessageBox.information(self, "How EasyUpscaler works", (
+            "1. EasyUpscaler reads your video and finds scene cuts.\n"
             "2. It cuts the video into chunks (as long as memory allows), placing joins on "
             "scene cuts where it can.\n"
             "3. Each chunk is upscaled by RelayVSR in ComfyUI (the same ComfyUI EasyAI uses).\n"
-            "4. RealVSR checks every chunk (size, frame rate, frame count), joins them - "
+            "4. EasyUpscaler checks every chunk (size, frame rate, frame count), joins them - "
             "cross-fading joins that are not on a cut - and puts the original, uncut audio "
             "back.\n\n"
             "Stopping or closing is safe: finished chunks are kept and work resumes from "
             "the next one."))
 
     def _about(self) -> None:
-        QMessageBox.about(self, "About RealVSR",
-                          f"RealVSR {VERSION_LABEL}\n\nLong-video upscaling with RelayVSR "
+        QMessageBox.about(self, "About EasyUpscaler",
+                          f"EasyUpscaler {VERSION_LABEL}\n\nLong-video upscaling with RelayVSR "
                           "(Comfy-Org/RelayVSR, Apache-2.0) through ComfyUI.\n"
                           "Interface based on EasyAI.")
 

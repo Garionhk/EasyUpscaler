@@ -4,7 +4,8 @@
   template) are read from resource_dir(). Inside a one-file build that is a
   temporary folder Windows deletes on exit.
 * **Files the user keeps** (settings.json, the queue, work folders, results)
-  live under data_dir(), which is next to the .exe or the project folder.
+  live under data_dir(): next to the .exe or the project folder, or one folder
+  down when the .exe sits in EasyAI's folder.
 """
 from __future__ import annotations
 
@@ -14,7 +15,11 @@ from pathlib import Path
 #: The checked-out project, used whenever this is not a frozen build.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-APP_FOLDER = "RealVSR"
+#: Our own folder inside an EasyAI installation.
+APP_FOLDER = "EasyUpscaler"
+
+#: What shows that a folder is an EasyAI installation (built, or source).
+EASYAI_MARKERS = ("EasyAI.exe", "EasyAI.py")
 
 
 def frozen() -> bool:
@@ -37,5 +42,13 @@ def install_dir() -> Path:
 
 
 def data_dir() -> Path:
-    """Files the user creates and expects to still be there tomorrow."""
-    return install_dir()
+    """Files the user creates and expects to still be there tomorrow.
+
+    EasyUpscaler Setup puts the .exe beside EasyAI.exe. EasyAI keeps its own
+    settings.json there, so ours must not be: the two programs would read and
+    overwrite the same file.
+    """
+    here = install_dir()
+    if frozen() and any((here / marker).is_file() for marker in EASYAI_MARKERS):
+        return here / APP_FOLDER
+    return here
