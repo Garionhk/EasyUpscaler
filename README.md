@@ -75,7 +75,7 @@ See **[INSTALL.md](INSTALL.md)** for the full guide. In short:
 3. Check the EasyAI folder it found, tick ×2 and/or ×4 (about 4.9 GB each), and press **Install**.
 4. Start `EasyUpscaler.exe`, which is now beside `EasyAI.exe`.
 
-Without EasyAI, use the portable `EasyUpscaler-v1.2.0-win64.zip` with any ComfyUI.
+Without EasyAI, use the portable `EasyUpscaler.V1.2.0.zip` with any ComfyUI.
 
 ## How to use
 

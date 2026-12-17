@@ -51,7 +51,7 @@ EasyUpscaler\             your settings, queue, work files and finished videos
 
 ### Option B: the portable zip (any ComfyUI, no Python needed)
 
-1. Download **`EasyUpscaler-v1.2.0-win64.zip`** from the
+1. Download **`EasyUpscaler.V1.2.0.zip`** from the
    [Releases page](https://github.com/Garionhk/EasyUpscaler/releases).
 2. Unzip it to a folder you can write to, for example `D:\AI\EasyUpscaler`.
    *Not* `Program Files`: EasyUpscaler keeps its settings, queue, work files and results beside the
